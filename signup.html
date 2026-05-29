@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <title>Inscription | ECO SMART COLLECT</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      min-height:100vh;
+      overflow-x:hidden;
+
+      background:
+      linear-gradient(
+      135deg,
+      #eafff5 0%,
+      #dff7ee 30%,
+      #0f172a 100%
+      );
+
+      display:flex;
+      justify-content:center;
+      align-items:center;
+
+      padding:40px;
+
+      position:relative;
+
+      opacity:0;
+      transition:0.8s;
+    }
+
+    /* BACKGROUND */
+
+    .background{
+      position:absolute;
+      inset:0;
+      overflow:hidden;
+      z-index:0;
+    }
+
+    .circle{
+      position:absolute;
+      border-radius:50%;
+      background:rgba(16,185,129,0.12);
+      animation:float 12s infinite linear;
+    }
+
+    .circle:nth-child(1){
+      width:450px;
+      height:450px;
+      top:-120px;
+      left:-120px;
+    }
+
+    .circle:nth-child(2){
+      width:350px;
+      height:350px;
+      bottom:-100px;
+      right:-100px;
+      animation-duration:18s;
+    }
+
+    .circle:nth-child(3){
+      width:250px;
+      height:250px;
+      top:40%;
+      left:60%;
+      animation-duration:15s;
+    }
+
+    @keyframes float{
+
+      0%{
+        transform:translateY(0px) rotate(0deg);
+      }
+
+      50%{
+        transform:translateY(-30px) rotate(180deg);
+      }
+
+      100%{
+        transform:translateY(0px) rotate(360deg);
+      }
+
+    }
+
+    .grid{
+
+      position:absolute;
+      inset:0;
+
+      background-image:
+      linear-gradient(rgba(16,185,129,0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(16,185,129,0.08) 1px, transparent 1px);
+
+      background-size:45px 45px;
+
+      z-index:0;
+
+    }
+
+    /* CONTAINER */
+
+    .container{
+
+      position:relative;
+      z-index:2;
+
+      width:100%;
+      max-width:1450px;
+
+      display:grid;
+      grid-template-columns:1fr 1fr;
+
+      border-radius:40px;
+      overflow:hidden;
+
+      background:
+      linear-gradient(
+      135deg,
+      rgba(255,255,255,0.18),
+      rgba(255,255,255,0.06)
+      );
+
+      border:1px solid rgba(255,255,255,0.12);
+
+      backdrop-filter:blur(18px);
+
+      box-shadow:
+      0 30px 80px rgba(0,0,0,0.35),
+      0 0 50px rgba(16,185,129,0.12);
+
+    }
+
+    /* LEFT */
+
+    .left{
+
+      padding:70px;
+
+      background:
+      linear-gradient(
+      135deg,
+      rgba(16,185,129,0.9),
+      rgba(6,95,70,0.95)
+      );
+
+      color:white;
+
+      position:relative;
+
+    }
+
+    .left::before{
+
+      content:'';
+
+      position:absolute;
+
+      width:500px;
+      height:500px;
+
+      border-radius:50%;
+
+      background:rgba(255,255,255,0.08);
+
+      top:-220px;
+      right:-220px;
+
+    }
+
+    .logo{
+
+      display:flex;
+      align-items:center;
+      gap:18px;
+
+      margin-bottom:60px;
+
+      position:relative;
+      z-index:2;
+
+    }
+
+    .logo-circle{
+
+      width:75px;
+      height:75px;
+
+      border-radius:50%;
+
+      background:white;
+
+      color:#10b981;
+
+      display:flex;
+      justify-content:center;
+      align-items:center;
+
+      font-weight:900;
+
+      box-shadow:0 15px 40px rgba(0,0,0,0.2);
+
+    }
+
+    .logo h1{
+
+      font-size:1.5rem;
+      font-weight:800;
+
+    }
+
+    .hero{
+
+      position:relative;
+      z-index:2;
+
+    }
+
+    .hero h2{
+
+      font-size:4rem;
+      line-height:1.1;
+
+      margin-bottom:25px;
+
+      font-weight:900;
+
+    }
+
+    .hero span{
+
+      color:#d1fae5;
+
+    }
+
+    .hero p{
+
+      line-height:1.9;
+      font-size:1.05rem;
+
+      opacity:0.95;
+
+      max-width:550px;
+
+    }
+
+    /* FEATURES */
+
+    .features{
+
+      margin-top:50px;
+
+      display:grid;
+      gap:20px;
+
+      position:relative;
+      z-index:2;
+
+    }
+
+    .feature{
+
+      background:rgba(255,255,255,0.12);
+
+      padding:20px;
+
+      border-radius:22px;
+
+      display:flex;
+      align-items:center;
+      gap:18px;
+
+      backdrop-filter:blur(10px);
+
+    }
+
+    .feature-icon{
+
+      width:60px;
+      height:60px;
+
+      border-radius:18px;
+
+      background:rgba(255,255,255,0.15);
+
+      display:flex;
+      justify-content:center;
+      align-items:center;
+
+      font-size:1.4rem;
+
+    }
+
+    /* RIGHT */
+
+    .right{
+
+      padding:60px;
+
+      background:
+      linear-gradient(
+      135deg,
+      rgba(15,23,42,0.95),
+      rgba(6,95,70,0.88)
+      );
+
+      color:white;
+
+      overflow-y:auto;
+
+      max-height:100vh;
+
+    }
+
+    .signup-box{
+
+      width:100%;
+
+    }
+
+    .title{
+
+      margin-bottom:35px;
+
+    }
+
+    .title h2{
+
+      font-size:3rem;
+      font-weight:900;
+
+    }
+
+    .title p{
+
+      margin-top:10px;
+      opacity:0.8;
+      line-height:1.8;
+
+    }
+
+    /* ROLES */
+
+    .roles{
+
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+
+      gap:15px;
+
+      margin-bottom:30px;
+
+    }
+
+    .role-btn{
+
+      padding:16px;
+
+      border:none;
+
+      border-radius:18px;
+
+      background:rgba(255,255,255,0.08);
+
+      color:white;
+
+      cursor:pointer;
+
+      transition:0.4s;
+
+      font-weight:600;
+
+    }
+
+    .role-btn.active,
+    .role-btn:hover{
+
+      background:
+      linear-gradient(
+      135deg,
+      #10b981,
+      #065f46
+      );
+
+      transform:translateY(-3px);
+
+    }
+
+    /* FORM */
+
+    .form-grid{
+
+      display:grid;
+      grid-template-columns:1fr 1fr;
+
+      gap:20px;
+
+    }
+
+    .input-group{
+
+      margin-bottom:20px;
+
+    }
+
+    .full{
+      grid-column:1/3;
+    }
+
+    .input-group label{
+
+      display:block;
+
+      margin-bottom:10px;
+
+      font-weight:600;
+
+    }
+
+    .input-box{
+
+      position:relative;
+
+    }
+
+    .input-box input,
+    .input-box textarea,
+    .input-box select{
+
+      width:100%;
+
+      padding:18px 20px;
+
+      border:none;
+      outline:none;
+
+      border-radius:20px;
+
+      background:rgba(255,255,255,0.1);
+
+      color:white;
+
+      border:1px solid rgba(255,255,255,0.08);
+
+      transition:0.4s;
+
+      font-size:1rem;
+
+    }
+
+    textarea{
+      resize:none;
+      min-height:120px;
+    }
+
+    select option{
+      color:black;
+    }
+
+    .input-box input::placeholder,
+    textarea::placeholder{
+
+      color:rgba(255,255,255,0.55);
+
+    }
+
+    .input-box input:focus,
+    .input-box textarea:focus,
+    .input-box select:focus{
+
+      border-color:#10b981;
+
+      box-shadow:0 0 0 4px rgba(16,185,129,0.12);
+
+    }
+
+    /* UPLOAD */
+
+    .upload-box{
+
+      border:2px dashed rgba(255,255,255,0.15);
+
+      padding:30px;
+
+      border-radius:25px;
+
+      text-align:center;
+
+      background:rgba(255,255,255,0.05);
+
+      transition:0.4s;
+
+      cursor:pointer;
+
+    }
+
+    .upload-box:hover{
+
+      border-color:#10b981;
+
+      background:rgba(16,185,129,0.08);
+
+    }
+
+    .upload-box input{
+      display:none;
+    }
+
+    /* PASSWORD STRENGTH */
+
+    .strength{
+
+      margin-top:10px;
+
+      height:10px;
+
+      background:rgba(255,255,255,0.08);
+
+      border-radius:20px;
+
+      overflow:hidden;
+
+    }
+
+    .strength-bar{
+
+      height:100%;
+      width:70%;
+
+      background:
+      linear-gradient(
+      90deg,
+      #10b981,
+      #34d399
+      );
+
+      border-radius:20px;
+
+    }
+
+    /* BUTTON */
+
+    .signup-btn{
+
+      width:100%;
+
+      padding:20px;
+
+      border:none;
+
+      border-radius:22px;
+
+      background:
+      linear-gradient(
+      135deg,
+      #10b981,
+      #065f46
+      );
+
+      color:white;
+
+      font-size:1rem;
+      font-weight:700;
+
+      cursor:pointer;
+
+      transition:0.4s;
+
+      margin-top:10px;
+
+      box-shadow:0 20px 40px rgba(16,185,129,0.25);
+
+    }
+
+    .signup-btn:hover{
+
+      transform:translateY(-4px);
+
+    }
+
+    /* LOGIN */
+
+    .login-link{
+
+      margin-top:30px;
+
+      text-align:center;
+
+      opacity:0.85;
+
+    }
+
+    .login-link a{
+
+      color:#6ee7b7;
+
+      text-decoration:none;
+
+      font-weight:700;
+
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:1150px){
+
+      .container{
+        grid-template-columns:1fr;
+      }
+
+      .left{
+        display:none;
+      }
+
+    }
+
+    @media(max-width:700px){
+
+      body{
+        padding:15px;
+      }
+
+      .right{
+        padding:35px;
+      }
+
+      .title h2{
+        font-size:2.2rem;
+      }
+
+      .roles{
+        grid-template-columns:1fr;
+      }
+
+      .form-grid{
+        grid-template-columns:1fr;
+      }
+
+      .full{
+        grid-column:auto;
+      }
+
+    }
+
+  </style>
+
+</head>
+<body>
+
+  <!-- BACKGROUND -->
+
+  <div class="background">
+
+    <div class="circle"></div>
+    <div class="circle"></div>
+    <div class="circle"></div>
+
+  </div>
+
+  <div class="grid"></div>
+
+  <!-- CONTAINER -->
+
+  <div class="container">
+
+    <!-- LEFT -->
+
+    <div class="left">
+
+      <div class="logo">
+
+        <div class="logo-circle">
+          ECO
+        </div>
+
+        <div>
+
+          <h1>ECO SMART COLLECT</h1>
+
+          <small>Smart Waste Platform</small>
+
+        </div>
+
+      </div>
+
+      <div class="hero">
+
+        <h2>
+          Rejoignez la
+          <span>révolution écologique</span>
+        </h2>
+
+        <p>
+          Créez votre compte et accédez à une plateforme intelligente de collecte des déchets avec géolocalisation, suivi temps réel et gestion moderne.
+        </p>
+
+      </div>
+
+      <div class="features">
+
+        <div class="feature">
+
+          <div class="feature-icon">
+            📍
+          </div>
+
+          <div>
+
+            <h4>Tracking GPS</h4>
+
+            <p>
+              Suivi intelligent des motos poubelles.
+            </p>
+
+          </div>
+
+        </div>
+
+        <div class="feature">
+
+          <div class="feature-icon">
+            ♻️
+          </div>
+
+          <div>
+
+            <h4>Collecte moderne</h4>
+
+            <p>
+              Gestion rapide et écologique.
+            </p>
+
+          </div>
+
+        </div>
+
+        <div class="feature">
+
+          <div class="feature-icon">
+            🔒
+          </div>
+
+          <div>
+
+            <h4>Compte sécurisé</h4>
+
+            <p>
+              Vos informations sont protégées.
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- RIGHT -->
+
+    <div class="right">
+
+      <div class="signup-box">
+
+        <div class="title">
+
+          <h2>
+            Créer un compte
+          </h2>
+
+          <p>
+            Remplissez les informations ci-dessous pour rejoindre ECO SMART COLLECT.
+          </p>
+
+        </div>
+
+        <!-- ROLES -->
+
+        <div class="roles">
+
+          <button class="role-btn active">
+            👤 Client
+          </button>
+
+          <button class="role-btn">
+            🛵 Collecteur
+          </button>
+
+          <button class="role-btn">
+            🏢 Entreprise
+          </button>
+
+        </div>
+
+        <!-- FORM -->
+
+        <form id="signupForm">
+
+          <div class="form-grid">
+
+            <div class="input-group">
+
+              <label>Nom</label>
+
+              <div class="input-box">
+
+                <input type="text" placeholder="Votre nom" required>
+
+              </div>
+
+            </div>
+
+            <div class="input-group">
+
+              <label>Prénom</label>
+
+              <div class="input-box">
+
+                <input type="text" placeholder="Votre prénom" required>
+
+              </div>
+
+            </div>
+
+            <div class="input-group">
+
+              <label>Email</label>
+
+              <div class="input-box">
+
+                <input type="email" placeholder="exemple@email.com" required>
+
+              </div>
+
+            </div>
+
+            <div class="input-group">
+
+              <label>Téléphone</label>
+
+              <div class="input-box">
+
+                <input type="tel" placeholder="+243 ..." required>
+
+              </div>
+
+            </div>
+
+            <div class="input-group full">
+
+              <label>Adresse</label>
+
+              <div class="input-box">
+
+                <textarea placeholder="Votre adresse complète"></textarea>
+
+              </div>
+
+            </div>
+
+            <div class="input-group">
+
+              <label>Mot de passe</label>
+
+              <div class="input-box">
+
+                <input type="password" id="password" placeholder="••••••••" required>
+
+              </div>
+
+              <div class="strength">
+
+                <div class="strength-bar"></div>
+
+              </div>
+
+            </div>
+
+            <div class="input-group">
+
+              <label>Confirmation</label>
+
+              <div class="input-box">
+
+                <input type="password" placeholder="••••••••" required>
+
+              </div>
+
+            </div>
+
+            <!-- UPLOAD -->
+
+            <div class="input-group full">
+
+              <label>Photo de profil</label>
+
+              <label class="upload-box">
+
+                📸 Cliquez pour importer une photo
+
+                <input type="file">
+
+              </label>
+
+            </div>
+
+            <!-- LOCATION -->
+
+            <div class="input-group full">
+
+              <label>Position GPS</label>
+
+              <div class="input-box">
+
+                <input type="text" id="location" placeholder="Cliquez sur détecter votre position">
+
+              </div>
+
+            </div>
+
+          </div>
+
+          <button type="button" class="signup-btn" onclick="detectLocation()">
+            📍 Détecter ma position
+          </button>
+
+          <button type="submit" class="signup-btn">
+            🚀 Créer mon compte
+          </button>
+
+        </form>
+
+        <div class="login-link">
+
+          Vous avez déjà un compte ?
+          <a href="#">
+            Se connecter
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- JAVASCRIPT -->
+
+  <script>
+
+    // APPARITION
+
+    window.addEventListener('load', () => {
+
+      document.body.style.opacity = '1';
+
+    });
+
+    // ROLE BUTTONS
+
+    const roleButtons = document.querySelectorAll('.role-btn');
+
+    roleButtons.forEach(button => {
+
+      button.addEventListener('click', () => {
+
+        roleButtons.forEach(btn => {
+
+          btn.classList.remove('active');
+
+        });
+
+        button.classList.add('active');
+
+      });
+
+    });
+
+    // GEOLOCATION
+
+    function detectLocation(){
+
+      const locationInput = document.getElementById('location');
+
+      if(navigator.geolocation){
+
+        navigator.geolocation.getCurrentPosition(position => {
+
+          locationInput.value =
+          "Latitude : " +
+          position.coords.latitude +
+          " | Longitude : " +
+          position.coords.longitude;
+
+        });
+
+      }else{
+
+        alert("La géolocalisation n'est pas supportée.");
+
+      }
+
+    }
+
+    // FORM
+
+    document
+    .getElementById('signupForm')
+    .addEventListener('submit', function(e){
+
+      e.preventDefault();
+
+      alert('✅ Compte créé avec succès !');
+
+    });
+
+  </script>
+
+</body>
+</html>

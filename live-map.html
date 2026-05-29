@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <title>Live Map | ECO SMART COLLECT</title>
+
+  <!-- LEAFLET -->
+
+  <link
+  rel="stylesheet"
+  href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+/>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- FONT -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+
+      background:#07110d;
+      overflow:hidden;
+      color:white;
+
+    }
+
+    /* MAP */
+
+    #map{
+
+      width:100%;
+      height:100vh;
+      z-index:1;
+
+    }
+
+    /* TOP BAR */
+
+    .topbar{
+
+      position:absolute;
+
+      top:25px;
+      left:50%;
+
+      transform:translateX(-50%);
+
+      width:95%;
+      max-width:1450px;
+
+      padding:20px 30px;
+
+      border-radius:30px;
+
+      background:
+      linear-gradient(
+      135deg,
+      rgba(15,23,42,0.85),
+      rgba(6,95,70,0.75)
+      );
+
+      backdrop-filter:blur(20px);
+
+      border:1px solid rgba(255,255,255,0.08);
+
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+
+      z-index:1000;
+
+      box-shadow:
+      0 20px 40px rgba(0,0,0,0.3);
+
+    }
+
+    .logo{
+
+      display:flex;
+      align-items:center;
+      gap:15px;
+
+    }
+
+    .logo-circle{
+
+      width:65px;
+      height:65px;
+
+      border-radius:50%;
+
+      background:white;
+
+      color:#10b981;
+
+      display:flex;
+      justify-content:center;
+      align-items:center;
+
+      font-weight:900;
+
+    }
+
+    .logo h1{
+
+      font-size:1.4rem;
+      font-weight:800;
+
+    }
+
+    /* STATUS */
+
+    .status{
+
+      display:flex;
+      gap:15px;
+      flex-wrap:wrap;
+
+    }
+
+    .status-card{
+
+      background:rgba(255,255,255,0.08);
+
+      padding:15px 20px;
+
+      border-radius:20px;
+
+      min-width:150px;
+
+    }
+
+    .status-card h3{
+
+      font-size:1.5rem;
+      margin-top:5px;
+
+    }
+
+    /* SIDE PANEL */
+
+    .side-panel{
+
+      position:absolute;
+
+      top:120px;
+      left:25px;
+
+      width:380px;
+      max-height:80vh;
+
+      overflow-y:auto;
+
+      border-radius:30px;
+
+      background:
+      linear-gradient(
+      135deg,
+      rgba(15,23,42,0.9),
+      rgba(6,95,70,0.82)
+      );
+
+      backdrop-filter:blur(18px);
+
+      border:1px solid rgba(255,255,255,0.08);
+
+      padding:25px;
+
+      z-index:1000;
+
+      box-shadow:
+      0 20px 40px rgba(0,0,0,0.35);
+
+    }
+
+    .panel-title{
+
+      margin-bottom:25px;
+
+    }
+
+    .panel-title h2{
+
+      font-size:2rem;
+      font-weight:800;
+
+    }
+
+    .panel-title p{
+
+      opacity:0.7;
+      margin-top:8px;
+
+    }
+
+    /* VEHICLES */
+
+    .vehicle{
+
+      background:rgba(255,255,255,0.07);
+
+      border-radius:22px;
+
+      padding:18px;
+
+      margin-bottom:18px;
+
+      transition:0.4s;
+
+      cursor:pointer;
+
+      border:1px solid transparent;
+
+    }
+
+    .vehicle:hover{
+
+      transform:translateY(-4px);
+
+      border-color:#10b981;
+
+      background:rgba(16,185,129,0.08);
+
+    }
+
+    .vehicle-top{
+
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+
+      margin-bottom:15px;
+
+    }
+
+    .vehicle-name{
+
+      font-weight:700;
+      font-size:1.05rem;
+
+    }
+
+    .badge{
+
+      padding:8px 14px;
+
+      border-radius:30px;
+
+      font-size:0.8rem;
+      font-weight:700;
+
+    }
+
+    .available{
+
+      background:rgba(16,185,129,0.18);
+      color:#6ee7b7;
+
+    }
+
+    .busy{
+
+      background:rgba(245,158,11,0.18);
+      color:#fcd34d;
+
+    }
+
+    .offline{
+
+      background:rgba(239,68,68,0.18);
+      color:#fca5a5;
+
+    }
+
+    .vehicle-info{
+
+      display:grid;
+      gap:10px;
+
+      opacity:0.9;
+
+      font-size:0.95rem;
+
+    }
+
+    /* RADAR */
+
+    .radar{
+
+      position:absolute;
+
+      bottom:30px;
+      right:30px;
+
+      width:180px;
+      height:180px;
+
+      border-radius:50%;
+
+      background:
+      radial-gradient(
+      rgba(16,185,129,0.15),
+      rgba(16,185,129,0.02)
+      );
+
+      border:2px solid rgba(16,185,129,0.3);
+
+      z-index:1000;
+
+      display:flex;
+      justify-content:center;
+      align-items:center;
+
+      overflow:hidden;
+
+    }
+
+    .radar::before{
+
+      content:'';
+
+      position:absolute;
+
+      width:100%;
+      height:100%;
+
+      border-radius:50%;
+
+      border:2px solid rgba(16,185,129,0.3);
+
+      animation:radarPulse 3s infinite;
+
+    }
+
+    .radar-line{
+
+      position:absolute;
+
+      width:50%;
+      height:3px;
+
+      background:#10b981;
+
+      transform-origin:left center;
+
+      animation:rotateRadar 4s linear infinite;
+
+      box-shadow:0 0 15px #10b981;
+
+    }
+
+    @keyframes rotateRadar{
+
+      from{
+        transform:rotate(0deg);
+      }
+
+      to{
+        transform:rotate(360deg);
+      }
+
+    }
+
+    @keyframes radarPulse{
+
+      0%{
+        transform:scale(0.7);
+        opacity:1;
+      }
+
+      100%{
+        transform:scale(1.3);
+        opacity:0;
+      }
+
+    }
+
+    /* ALERT */
+
+    .alert{
+
+      position:absolute;
+
+      bottom:30px;
+      left:30px;
+
+      background:
+      linear-gradient(
+      135deg,
+      rgba(15,23,42,0.92),
+      rgba(6,95,70,0.88)
+      );
+
+      padding:20px 25px;
+
+      border-radius:22px;
+
+      border-left:5px solid #10b981;
+
+      z-index:1000;
+
+      animation:slideUp 1s ease;
+
+      box-shadow:
+      0 15px 35px rgba(0,0,0,0.3);
+
+    }
+
+    @keyframes slideUp{
+
+      from{
+        transform:translateY(100px);
+        opacity:0;
+      }
+
+      to{
+        transform:translateY(0);
+        opacity:1;
+      }
+
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:950px){
+
+      .side-panel{
+
+        width:92%;
+        left:4%;
+
+        top:auto;
+        bottom:20px;
+
+        max-height:40vh;
+
+      }
+
+      .topbar{
+
+        flex-direction:column;
+        gap:20px;
+
+      }
+
+      .status{
+
+        justify-content:center;
+
+      }
+
+      .radar{
+
+        display:none;
+
+      }
+
+      .alert{
+
+        display:none;
+
+      }
+
+    }
+
+  </style>
+
+</head>
+<body>
+
+  <!-- MAP -->
+
+  <div id="map"></div>
+
+  <!-- TOPBAR -->
+
+  <div class="topbar">
+
+    <div class="logo">
+
+      <div class="logo-circle">
+        ECO
+      </div>
+
+      <div>
+
+        <h1>ECO SMART COLLECT</h1>
+
+        <small>
+          Live Smart Monitoring
+        </small>
+
+      </div>
+
+    </div>
+
+    <div class="status">
+
+      <div class="status-card">
+
+        <small>Motos actives</small>
+
+        <h3>15</h3>
+
+      </div>
+
+      <div class="status-card">
+
+        <small>Collectes en cours</small>
+
+        <h3>08</h3>
+
+      </div>
+
+      <div class="status-card">
+
+        <small>Zones couvertes</small>
+
+        <h3>24</h3>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- SIDE PANEL -->
+
+  <div class="side-panel">
+
+    <div class="panel-title">
+
+      <h2>
+        🚛 Flotte active
+      </h2>
+
+      <p>
+        Suivi intelligent des motos poubelles.
+      </p>
+
+    </div>
+
+    <!-- VEHICLES -->
+
+    <div class="vehicle">
+
+      <div class="vehicle-top">
+
+        <div class="vehicle-name">
+          Moto ECO-01
+        </div>
+
+        <div class="badge available">
+          Disponible
+        </div>
+
+      </div>
+
+      <div class="vehicle-info">
+
+        <span>📍 Ngaliema</span>
+
+        <span>⏱️ ETA : 5 min</span>
+
+        <span>♻️ 4 collectes aujourd’hui</span>
+
+      </div>
+
+    </div>
+
+    <div class="vehicle">
+
+      <div class="vehicle-top">
+
+        <div class="vehicle-name">
+          Moto ECO-07
+        </div>
+
+        <div class="badge busy">
+          En collecte
+        </div>
+
+      </div>
+
+      <div class="vehicle-info">
+
+        <span>📍 Gombe</span>
+
+        <span>⏱️ ETA : 12 min</span>
+
+        <span>♻️ Mission active</span>
+
+      </div>
+
+    </div>
+
+    <div class="vehicle">
+
+      <div class="vehicle-top">
+
+        <div class="vehicle-name">
+          Moto ECO-12
+        </div>
+
+        <div class="badge offline">
+          Hors ligne
+        </div>
+
+      </div>
+
+      <div class="vehicle-info">
+
+        <span>📍 Limete</span>
+
+        <span>⚠️ Signal GPS perdu</span>
+
+        <span>🕓 Dernière activité : 15 min</span>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- RADAR -->
+
+  <div class="radar">
+
+    <div class="radar-line"></div>
+
+  </div>
+
+  <!-- ALERT -->
+
+  <div class="alert">
+
+    🔔 Nouvelle collecte détectée à Kinshasa / Ngaliema.
+
+  </div>
+
+  <!-- JAVASCRIPT -->
+
+  <script>
+
+    // MAP
+
+    const map = L.map('map').setView([-4.325, 15.322], 12);
+
+    // TILE
+
+    L.tileLayer(
+      'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+      {
+        attribution:'© OpenStreetMap'
+      }
+    ).addTo(map);
+
+    // ICON
+
+    const ecoIcon = L.icon({
+
+      iconUrl:
+      'https://cdn-icons-png.flaticon.com/512/854/854878.png',
+
+      iconSize:[45,45],
+
+    });
+
+    // VEHICLES
+
+    const vehicles = [
+
+      {
+        name:'Moto ECO-01',
+        coords:[-4.327,15.315],
+        status:'Disponible'
+      },
+
+      {
+        name:'Moto ECO-07',
+        coords:[-4.320,15.340],
+        status:'En collecte'
+      },
+
+      {
+        name:'Moto ECO-12',
+        coords:[-4.340,15.300],
+        status:'Hors ligne'
+      }
+
+    ];
+
+    // MARKERS
+
+    vehicles.forEach(vehicle => {
+
+      L.marker(vehicle.coords,{icon:ecoIcon})
+      .addTo(map)
+      .bindPopup(`
+        <b>${vehicle.name}</b><br>
+        Statut : ${vehicle.status}
+      `);
+
+    });
+
+    // USER LOCATION
+
+    if(navigator.geolocation){
+
+      navigator.geolocation.getCurrentPosition(position => {
+
+        const userCoords = [
+
+          position.coords.latitude,
+          position.coords.longitude
+
+        ];
+
+        L.marker(userCoords)
+        .addTo(map)
+        .bindPopup("📍 Votre position")
+        .openPopup();
+
+      });
+
+    }
+
+  </script>
+
+</body>
+</html>

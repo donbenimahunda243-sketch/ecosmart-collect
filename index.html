@@ -1,0 +1,1599 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>ECO SMART COLLECT</title>
+
+<!-- GOOGLE FONT -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+scroll-behavior:smooth;
+}
+
+:root{
+
+--primary:#10b981;
+--secondary:#065f46;
+
+--light:#ffffff;
+--dark:#050505;
+
+--gray:#f3f4f6;
+
+--text:#1f2937;
+
+--card:#ffffff;
+
+}
+
+body.dark{
+
+--light:#050505;
+--text:#ffffff;
+--card:#101010;
+
+}
+
+body{
+
+background:var(--light);
+
+color:var(--text);
+
+overflow-x:hidden;
+
+transition:0.4s;
+
+}
+
+/* LOADER */
+
+#loader{
+
+position:fixed;
+
+inset:0;
+
+background:
+linear-gradient(
+135deg,
+#10b981,
+#065f46
+);
+
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+
+z-index:999999;
+
+animation:fadeOut 1s forwards;
+animation-delay:3s;
+
+}
+
+@keyframes fadeOut{
+
+to{
+opacity:0;
+visibility:hidden;
+}
+
+}
+
+.loader-logo{
+
+width:140px;
+height:140px;
+
+border-radius:50%;
+
+border:5px solid white;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+font-size:2rem;
+font-weight:900;
+
+color:white;
+
+animation:pulse 2s infinite;
+
+}
+
+@keyframes pulse{
+
+0%{
+transform:scale(1);
+}
+
+50%{
+transform:scale(1.08);
+}
+
+100%{
+transform:scale(1);
+}
+
+}
+
+.loader-title{
+
+margin-top:25px;
+
+font-size:3rem;
+font-weight:900;
+
+color:white;
+
+text-align:center;
+
+}
+
+.loader-text{
+
+margin-top:15px;
+
+color:white;
+
+opacity:0.9;
+
+font-size:1.1rem;
+
+text-align:center;
+
+padding:0 20px;
+
+}
+
+/* HEADER */
+
+header{
+
+position:fixed;
+
+top:0;
+left:0;
+
+width:100%;
+
+z-index:9999;
+
+background:
+rgba(255,255,255,0.88);
+
+backdrop-filter:blur(12px);
+
+border-bottom:1px solid rgba(0,0,0,0.05);
+
+transition:0.4s;
+
+}
+
+body.dark header{
+
+background:
+rgba(0,0,0,0.88);
+
+}
+
+nav{
+
+width:92%;
+
+margin:auto;
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+padding:18px 0;
+
+gap:20px;
+
+}
+
+/* LOGO */
+
+.logo{
+
+display:flex;
+align-items:center;
+gap:15px;
+
+}
+
+.logo-circle{
+
+width:55px;
+height:55px;
+
+border-radius:50%;
+
+background:var(--primary);
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+color:white;
+
+font-weight:900;
+
+box-shadow:
+0 10px 30px rgba(16,185,129,0.4);
+
+}
+
+.logo h1{
+
+font-size:1.2rem;
+
+font-weight:800;
+
+}
+
+/* NAV LINKS */
+
+.nav-links{
+
+display:flex;
+align-items:center;
+gap:25px;
+
+}
+
+.nav-links a{
+
+text-decoration:none;
+
+color:inherit;
+
+font-weight:500;
+
+transition:0.3s;
+
+}
+
+.nav-links a:hover{
+
+color:var(--primary);
+
+}
+
+/* BUTTONS */
+
+.nav-buttons{
+
+display:flex;
+align-items:center;
+gap:15px;
+
+}
+
+.theme-btn,
+.cta-btn{
+
+border:none;
+
+cursor:pointer;
+
+transition:0.4s;
+
+}
+
+.theme-btn{
+
+width:50px;
+height:50px;
+
+border-radius:50%;
+
+background:black;
+
+color:white;
+
+font-size:1rem;
+
+}
+
+.cta-btn{
+
+background:var(--primary);
+
+color:white;
+
+padding:14px 28px;
+
+border-radius:50px;
+
+font-weight:700;
+
+box-shadow:
+0 10px 30px rgba(16,185,129,0.4);
+
+text-decoration:none;
+
+display:inline-flex;
+justify-content:center;
+align-items:center;
+
+}
+
+.cta-btn:hover{
+
+background:var(--secondary);
+
+transform:translateY(-3px);
+
+}
+
+/* MENU MOBILE */
+
+.menu-toggle{
+
+display:none;
+
+font-size:2rem;
+
+cursor:pointer;
+
+}
+
+/* HERO */
+
+.hero{
+
+min-height:100vh;
+
+display:flex;
+align-items:center;
+
+padding:
+160px 8% 100px;
+
+gap:70px;
+
+position:relative;
+
+overflow:hidden;
+
+}
+
+.hero::before{
+
+content:'';
+
+position:absolute;
+
+width:700px;
+height:700px;
+
+border-radius:50%;
+
+background:
+rgba(16,185,129,0.1);
+
+top:-250px;
+right:-250px;
+
+filter:blur(50px);
+
+}
+
+.hero-content{
+
+flex:1;
+
+position:relative;
+z-index:1;
+
+}
+
+.hero-badge{
+
+display:inline-block;
+
+background:
+rgba(16,185,129,0.1);
+
+color:var(--primary);
+
+padding:12px 22px;
+
+border-radius:50px;
+
+font-weight:600;
+
+margin-bottom:30px;
+
+}
+
+.hero h2{
+
+font-size:4.5rem;
+
+line-height:1.1;
+
+font-weight:900;
+
+max-width:800px;
+
+}
+
+.hero h2 span{
+
+color:var(--primary);
+
+}
+
+.hero p{
+
+margin-top:30px;
+
+font-size:1.15rem;
+
+line-height:1.8;
+
+max-width:700px;
+
+opacity:0.85;
+
+}
+
+.hero-buttons{
+
+margin-top:45px;
+
+display:flex;
+gap:20px;
+
+flex-wrap:wrap;
+
+}
+
+.secondary-btn{
+
+padding:14px 28px;
+
+border-radius:50px;
+
+border:2px solid var(--primary);
+
+background:transparent;
+
+color:var(--primary);
+
+font-weight:700;
+
+cursor:pointer;
+
+transition:0.4s;
+
+text-decoration:none;
+
+display:inline-flex;
+justify-content:center;
+align-items:center;
+
+}
+
+.secondary-btn:hover{
+
+background:var(--primary);
+
+color:white;
+
+}
+
+/* HERO CARD */
+
+.hero-card{
+
+flex:1;
+
+display:flex;
+justify-content:center;
+
+position:relative;
+z-index:1;
+
+}
+
+.tracking-card{
+
+width:100%;
+max-width:500px;
+
+background:var(--card);
+
+padding:35px;
+
+border-radius:40px;
+
+border:1px solid rgba(16,185,129,0.12);
+
+box-shadow:
+0 30px 60px rgba(0,0,0,0.08);
+
+transition:0.4s;
+
+}
+
+.card-top{
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+margin-bottom:30px;
+
+}
+
+.live-dot{
+
+width:15px;
+height:15px;
+
+border-radius:50%;
+
+background:limegreen;
+
+animation:pulse 1s infinite;
+
+}
+
+.map-box{
+
+height:300px;
+
+border-radius:30px;
+
+background:
+linear-gradient(
+135deg,
+#d1fae5,
+#10b981
+);
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+font-size:5rem;
+
+color:white;
+
+position:relative;
+
+overflow:hidden;
+
+}
+
+.map-box::before{
+
+content:'';
+
+position:absolute;
+
+inset:0;
+
+background-image:
+radial-gradient(rgba(255,255,255,0.3) 1px, transparent 1px);
+
+background-size:30px 30px;
+
+}
+
+.stats{
+
+display:grid;
+
+grid-template-columns:repeat(3,1fr);
+
+gap:15px;
+
+margin-top:25px;
+
+}
+
+.stat-box{
+
+background:
+rgba(16,185,129,0.1);
+
+padding:20px;
+
+border-radius:20px;
+
+text-align:center;
+
+}
+
+.stat-box h3{
+
+font-size:1.7rem;
+
+color:var(--primary);
+
+}
+
+/* SECTIONS */
+
+section{
+
+padding:120px 8%;
+
+}
+
+.section-title{
+
+text-align:center;
+
+margin-bottom:70px;
+
+}
+
+.section-title h2{
+
+font-size:3.5rem;
+
+font-weight:900;
+
+}
+
+.section-title p{
+
+margin:20px auto 0;
+
+max-width:700px;
+
+line-height:1.8;
+
+opacity:0.75;
+
+}
+
+/* SERVICES */
+
+.services-grid{
+
+display:grid;
+
+grid-template-columns:
+repeat(auto-fit,minmax(260px,1fr));
+
+gap:30px;
+
+}
+
+.service-card{
+
+background:var(--card);
+
+padding:40px;
+
+border-radius:35px;
+
+border:1px solid rgba(16,185,129,0.1);
+
+box-shadow:
+0 20px 40px rgba(0,0,0,0.06);
+
+transition:0.5s;
+
+opacity:0;
+
+transform:translateY(60px);
+
+}
+
+.service-card.show{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+.service-card:hover{
+
+transform:translateY(-8px);
+
+}
+
+.service-icon{
+
+font-size:4rem;
+
+margin-bottom:20px;
+
+}
+
+.service-card h3{
+
+margin-bottom:15px;
+
+font-size:1.4rem;
+
+}
+
+.service-card p{
+
+line-height:1.8;
+
+opacity:0.75;
+
+}
+
+/* DASHBOARD */
+
+.dashboard{
+
+background:
+linear-gradient(
+135deg,
+#10b981,
+#065f46
+);
+
+color:white;
+
+border-radius:50px;
+
+padding:60px;
+
+position:relative;
+
+overflow:hidden;
+
+}
+
+.dashboard::before{
+
+content:'';
+
+position:absolute;
+
+inset:0;
+
+background-image:
+radial-gradient(rgba(255,255,255,0.15) 1px, transparent 1px);
+
+background-size:30px 30px;
+
+}
+
+.dashboard-content{
+
+position:relative;
+z-index:1;
+
+}
+
+.dashboard-grid{
+
+display:grid;
+
+grid-template-columns:
+repeat(auto-fit,minmax(220px,1fr));
+
+gap:20px;
+
+margin-top:40px;
+
+}
+
+.dashboard-box{
+
+background:
+rgba(255,255,255,0.12);
+
+padding:30px;
+
+border-radius:25px;
+
+backdrop-filter:blur(10px);
+
+}
+
+.dashboard-box h3{
+
+font-size:3rem;
+
+margin-top:10px;
+
+}
+
+/* CTA */
+
+.cta{
+
+text-align:center;
+
+}
+
+.cta h2{
+
+font-size:4rem;
+
+font-weight:900;
+
+max-width:900px;
+
+margin:auto;
+
+}
+
+.cta p{
+
+margin:30px auto;
+
+max-width:700px;
+
+line-height:1.8;
+
+opacity:0.8;
+
+}
+
+/* FOOTER */
+
+footer{
+
+background:black;
+
+color:white;
+
+padding:80px 8% 40px;
+
+}
+
+.footer-grid{
+
+display:grid;
+
+grid-template-columns:
+repeat(auto-fit,minmax(250px,1fr));
+
+gap:40px;
+
+}
+
+.footer-grid h3{
+
+margin-bottom:25px;
+
+}
+
+.footer-grid p{
+
+margin-bottom:12px;
+
+opacity:0.75;
+
+}
+
+.copyright{
+
+margin-top:50px;
+
+padding-top:30px;
+
+text-align:center;
+
+opacity:0.6;
+
+border-top:1px solid rgba(255,255,255,0.1);
+
+}
+
+/* FLOATING */
+
+.chatbot{
+
+position:fixed;
+
+bottom:30px;
+right:30px;
+
+width:70px;
+height:70px;
+
+border-radius:50%;
+
+background:
+linear-gradient(
+135deg,
+#10b981,
+#065f46
+);
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+font-size:2rem;
+
+color:white;
+
+cursor:pointer;
+
+z-index:999;
+
+box-shadow:
+0 20px 40px rgba(16,185,129,0.4);
+
+animation:pulse 2s infinite;
+
+}
+
+.notification{
+
+position:fixed;
+
+top:110px;
+right:-500px;
+
+background:var(--card);
+
+padding:18px 24px;
+
+border-radius:20px;
+
+border-left:6px solid #10b981;
+
+box-shadow:
+0 20px 50px rgba(0,0,0,0.1);
+
+font-weight:600;
+
+transition:0.6s;
+
+z-index:999;
+
+}
+
+body.dark .notification{
+
+color:white;
+
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1100px){
+
+.hero{
+
+flex-direction:column;
+
+}
+
+.hero h2{
+
+font-size:3rem;
+
+}
+
+.nav-links{
+
+position:fixed;
+
+top:92px;
+right:-100%;
+
+width:280px;
+height:calc(100vh - 92px);
+
+background:var(--card);
+
+flex-direction:column;
+
+padding:40px;
+
+transition:0.5s;
+
+}
+
+.nav-links.active{
+
+right:0;
+
+}
+
+.menu-toggle{
+
+display:block;
+
+}
+
+}
+
+@media(max-width:700px){
+
+.hero{
+
+padding:
+140px 20px 80px;
+
+}
+
+.hero h2{
+
+font-size:2.3rem;
+
+}
+
+.section-title h2,
+.cta h2{
+
+font-size:2.3rem;
+
+}
+
+.loader-title{
+
+font-size:2rem;
+
+}
+
+.dashboard{
+
+padding:30px;
+
+}
+
+.stats{
+
+grid-template-columns:1fr;
+
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- LOADER -->
+
+<div id="loader">
+
+<div class="loader-logo">
+ECO
+</div>
+
+<h1 class="loader-title">
+ECO SMART COLLECT
+</h1>
+
+<p class="loader-text">
+Smart Waste • Smart City • Smart Future
+</p>
+
+</div>
+
+<!-- HEADER -->
+
+<header>
+
+<nav>
+
+<div class="logo">
+
+<div class="logo-circle">
+ECO
+</div>
+
+<div>
+
+<h1>ECO SMART COLLECT</h1>
+
+<small>
+Smart Sanitation Startup
+</small>
+
+</div>
+
+</div>
+
+<div class="nav-links">
+
+<a href="index.html">
+Accueil
+</a>
+
+<a href="commande.html">
+a propos
+</a>
+
+<a href="tracking.html">
+Tracking
+</a>
+
+<a href="live-map.html">
+Live Map
+</a>
+
+
+<a href="login.html">
+connexion
+</a>
+
+</div>
+
+<div class="nav-buttons">
+
+<div class="menu-toggle">
+☰
+</div>
+
+<button class="theme-btn" onclick="toggleTheme()">
+🌙
+</button>
+
+<a href="commande.html" class="cta-btn">
+Commander
+</a>
+
+</div>
+
+</nav>
+
+</header>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+<div class="hero-content">
+
+<div class="hero-badge">
+🚀 Startup écologique intelligente
+</div>
+
+<h2>
+La collecte des déchets version
+<span>
+Smart City
+</span>
+</h2>
+
+<p>
+Commandez une collecte en temps réel, suivez les motos poubelles via GPS et gérez vos déchets intelligemment grâce à une plateforme moderne inspirée des applications de transport.
+</p>
+
+<div class="hero-buttons">
+
+<a href="commande.html" class="cta-btn">
+Commander Maintenant
+</a>
+
+<a href="tracking.html" class="secondary-btn">
+Suivre une collecte
+</a>
+
+</div>
+
+</div>
+
+<div class="hero-card">
+
+<div class="tracking-card">
+
+<div class="card-top">
+
+<div>
+
+<h3>
+Tracking Live
+</h3>
+
+<p>
+Moto en déplacement
+</p>
+
+</div>
+
+<div class="live-dot"></div>
+
+</div>
+
+<div class="map-box">
+🛵
+</div>
+
+<div class="stats">
+
+<div class="stat-box">
+
+<h3>24/7</h3>
+
+<p>Support</p>
+
+</div>
+
+<div class="stat-box">
+
+<h3>GPS</h3>
+
+<p>Tracking</p>
+
+</div>
+
+<div class="stat-box">
+
+<h3>LIVE</h3>
+
+<p>Collecte</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- SERVICES -->
+
+<section id="services">
+
+<div class="section-title">
+
+<h2>
+Nos Services
+</h2>
+
+<p>
+Une solution technologique moderne pour révolutionner la gestion intelligente des déchets dans les domiciles, écoles et entreprises.
+</p>
+
+</div>
+
+<div class="services-grid">
+
+<div class="service-card">
+
+<div class="service-icon">
+🏠
+</div>
+
+<h3>
+Collecte Domicile
+</h3>
+
+<p>
+Ramassage des déchets à domicile avec réservation instantanée et suivi GPS.
+</p>
+
+</div>
+
+<div class="service-card">
+
+<div class="service-icon">
+🏢
+</div>
+
+<h3>
+Entreprises
+</h3>
+
+<p>
+Gestion moderne des déchets professionnels avec abonnements intelligents.
+</p>
+
+</div>
+
+<div class="service-card">
+
+<div class="service-icon">
+🏫
+</div>
+
+<h3>
+Établissements
+</h3>
+
+<p>
+Solutions sanitaires modernes adaptées aux écoles et universités.
+</p>
+
+</div>
+
+<div class="service-card">
+
+<div class="service-icon">
+📍
+</div>
+
+<h3>
+Tracking GPS
+</h3>
+
+<p>
+Suivi des motos poubelles en temps réel directement sur une carte interactive.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- DASHBOARD -->
+
+<section id="tracking">
+
+<div class="dashboard">
+
+<div class="dashboard-content">
+
+<h2>
+Dashboard GPS Intelligent
+</h2>
+
+<p style="margin-top:20px;max-width:700px;line-height:1.8;opacity:0.9;">
+Visualisez toutes les motos connectées, les collectes en cours et les statistiques en temps réel.
+</p>
+
+<div class="dashboard-grid">
+
+<div class="dashboard-box">
+
+<p>Collectes</p>
+
+<h3>1,250+</h3>
+
+</div>
+
+<div class="dashboard-box">
+
+<p>Clients</p>
+
+<h3>850+</h3>
+
+</div>
+
+<div class="dashboard-box">
+
+<p>Motos</p>
+
+<h3>35+</h3>
+
+</div>
+
+<div class="dashboard-box">
+
+<p>Zones</p>
+
+<h3>24+</h3>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- CTA -->
+
+<section class="cta">
+
+<h2>
+Construisons une ville plus propre ensemble
+</h2>
+
+<p>
+ECO SMART COLLECT révolutionne la collecte des déchets grâce à la technologie intelligente, au tracking GPS et à la gestion moderne des interventions.
+</p>
+
+<a href="commande.html" class="cta-btn">
+Commander une collecte
+</a>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer id="contact">
+
+<div class="footer-grid">
+
+<div>
+
+<h3>
+ECO SMART COLLECT
+</h3>
+
+<p>
+Smart Sanitation Startup
+</p>
+
+<p>
+Solution moderne de gestion des déchets intelligents.
+</p>
+
+</div>
+
+<div>
+
+<h3>
+Navigation
+</h3>
+
+<p>Accueil</p>
+<p>Commander</p>
+<p>Tracking GPS</p>
+<p>Dashboard</p>
+
+</div>
+
+<div>
+
+<h3>
+Services
+</h3>
+
+<p>Collecte Domicile</p>
+<p>Tracking Live</p>
+<p>Abonnements</p>
+<p>Gestion Entreprises</p>
+
+</div>
+
+<div>
+
+<h3>
+Contact
+</h3>
+
+<p>Kinshasa, RDC</p>
+<p>contact.ecosmartcollect@gmail.com</p>
+<p>+243 987237660</p>
+
+</div>
+
+</div>
+
+<div class="copyright">
+
+© 2026 ECO SMART COLLECT — Tous droits réservés.
+
+</div>
+
+</footer>
+
+<!-- FLOATING CHAT -->
+
+<div class="chatbot">
+💬
+</div>
+
+<!-- NOTIFICATION -->
+
+<div class="notification" id="notification">
+
+🛵 Une moto ECO SMART COLLECT vient d'accepter une collecte à Kinshasa.
+
+</div>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+/* THEME */
+
+function toggleTheme(){
+
+document.body.classList.toggle('dark');
+
+if(document.body.classList.contains('dark')){
+
+localStorage.setItem('theme','dark');
+
+}else{
+
+localStorage.setItem('theme','light');
+
+}
+
+}
+
+/* LOAD THEME */
+
+window.addEventListener('load',()=>{
+
+const theme = localStorage.getItem('theme');
+
+if(theme === 'dark'){
+
+document.body.classList.add('dark');
+
+}
+
+/* NOTIFICATION */
+
+setTimeout(()=>{
+
+const notification =
+document.getElementById('notification');
+
+notification.style.right='30px';
+
+setTimeout(()=>{
+
+notification.style.right='-500px';
+
+},5000);
+
+},4500);
+
+});
+
+/* MOBILE MENU */
+
+const menuToggle =
+document.querySelector('.menu-toggle');
+
+const navLinks =
+document.querySelector('.nav-links');
+
+menuToggle.addEventListener('click',()=>{
+
+navLinks.classList.toggle('active');
+
+});
+
+/* SCROLL ANIMATION */
+
+const cards =
+document.querySelectorAll('.service-card');
+
+window.addEventListener('scroll',()=>{
+
+cards.forEach(card=>{
+
+const position =
+card.getBoundingClientRect().top;
+
+const screenPosition =
+window.innerHeight / 1.2;
+
+if(position < screenPosition){
+
+card.classList.add('show');
+
+}
+
+});
+
+});
+
+</script>
+
+</body>
+</html>
